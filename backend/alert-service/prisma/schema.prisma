@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Geofence {
+  id           String   @id @default(cuid())
+  name         String
+  centerLat    Float    @map("center_lat")
+  centerLng    Float    @map("center_lng")
+  radiusMeters Float    @map("radius_meters")
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now()) @map("created_at")
+  
+  alerts Alert[]
+  
+  @@map("geofences")
+}
+
+model Alert {
+  id          String   @id @default(cuid())
+  vehicleId   String   @map("vehicle_id")
+  geofenceId  String?  @map("geofence_id")
+  type        AlertType
+  severity    AlertSeverity
+  message     String
+  timestamp   DateTime @default(now())
+  resolved    Boolean  @default(false)
+  resolvedAt  DateTime? @map("resolved_at")
+  
+  geofence Geofence? @relation(fields: [geofenceId], references: [id], onDelete: SetNull)
+  
+  @@index([vehicleId])
+  @@index([timestamp])
+  @@map("alerts")
+}
+
+enum AlertType {
+  GEOFENCE_EXIT
+  GEOFENCE_ENTER
+  SPEED_LIMIT
+  ENGINE_OFF
+}
+
+enum AlertSeverity {
+  LOW
+  MEDIUM
+  HIGH
+}

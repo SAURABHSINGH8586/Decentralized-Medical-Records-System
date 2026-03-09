@@ -1,0 +1,18 @@
+{
+  "name": "trackit",
+  "version": "1.0.0",
+  "description": "Real-Time Logistics & Fleet Monitoring System",
+  "private": true,
+  "workspaces": [
+    "backend/*",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "docker-compose up",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  role         UserRole  @default(DRIVER)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  
+  driverProfile DriverProfile?
+  
+  @@map("users")
+}
+
+model DriverProfile {
+  id           String   @id @default(cuid())
+  userId       String   @unique @map("user_id")
+  name         String
+  phone        String?
+  licenseNumber String? @map("license_number")
+  createdAt    DateTime @default(now()) @map("created_at")
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("driver_profiles")
+}
+
+enum UserRole {
+  ADMIN
+  DRIVER
+}

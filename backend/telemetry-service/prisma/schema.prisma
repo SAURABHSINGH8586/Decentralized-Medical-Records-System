@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model VehicleLatestState {
+  vehicleId    String   @id @map("vehicle_id")
+  timestamp    DateTime
+  latitude     Float
+  longitude    Float
+  speed        Float
+  engineStatus String   @map("engine_status")
+  heading      Float?
+  rawPayload   Json?    @map("raw_payload")
+  updatedAt    DateTime @default(now()) @updatedAt @map("updated_at")
+  
+  @@map("vehicle_latest_states")
+}

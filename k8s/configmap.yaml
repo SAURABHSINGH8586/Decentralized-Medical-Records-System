@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: trackit-config
+  namespace: trackit
+data:
+  KAFKA_BROKERS: "kafka-service:9092"
+  REDIS_URL: "redis://redis-service:6379"
+  AUTH_SERVICE_URL: "http://auth-service:3001"
+  VEHICLE_SERVICE_URL: "http://vehicle-service:3002"
+  TELEMETRY_SERVICE_URL: "http://telemetry-service:3003"
+  ALERT_SERVICE_URL: "http://alert-service:3004"
+  LOG_LEVEL: "info"
+  NODE_ENV: "production"
